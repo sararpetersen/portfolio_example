@@ -517,4 +517,22 @@ const schemamarkup = {
   });
   document.addEventListener("focusin", () => document.body.classList.remove("tooltips-dismissed"), true);
   document.addEventListener("mouseover", () => document.body.classList.remove("tooltips-dismissed"), true);
+
+  // The tooltip is the trigger's own ::after, so a click on it would otherwise press the trigger. Ignore a
+  // pointer click only when it hits the element itself (a pseudo-element, not a child) outside its own boxes.
+  // Keyboard, screen-reader and script clicks have detail 0 and are always let through.
+  window.addEventListener(
+    "click",
+    (e: MouseEvent) => {
+      const target = e.target;
+      if (e.detail === 0 || !(target instanceof HTMLElement) || !target.hasAttribute("data-tooltip")) return;
+      const onTrigger = Array.from(target.getClientRects()).some(
+        (r) => e.clientX >= r.left - 1 && e.clientX <= r.right + 1 && e.clientY >= r.top - 1 && e.clientY <= r.bottom + 1,
+      );
+      if (onTrigger) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+    true,
+  );
 </script>

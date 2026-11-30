@@ -458,8 +458,14 @@ body.calm-mode img:not(.logo-light):not(.logo-dark):not([aria-hidden="true"]) {
 [data-tooltip]:hover::after,
 [data-tooltip]:focus-visible::after {
   opacity: 1;
-  /* While it is showing, the tooltip itself counts as part of the trigger's hover area */
-  pointer-events: auto;
+}
+/* While hovered, the tooltip itself counts as part of the trigger's hover area. Only for pointers that can
+   really hover: on touch, :hover sticks after a tap, and focus alone never needs the tooltip to be hoverable.
+   Clicks on the tooltip are ignored by a listener in MainLayout.astro, so they never press the trigger. */
+@media (hover: hover) {
+  [data-tooltip]:hover::after {
+    pointer-events: auto;
+  }
 }
 /* Escape dismisses an open tooltip without requiring the pointer/focus to move (WCAG 1.4.13);
    see the keydown listener in MainLayout.astro that toggles this class. */
