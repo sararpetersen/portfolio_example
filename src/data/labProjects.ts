@@ -22,7 +22,7 @@ export const labProjects: LabProject[] = [
     linkKey: "lab.steady.link",
     linkFallback: "Read case\u00a0→",
     href: "/steady",
-    ariaLabel: "Read the Steady case study",
+    ariaLabel: "Read case: Steady",
     ariaLabelKey: "lab.steady.aria",
     featured: true,
     longRunning: true,
@@ -35,7 +35,7 @@ export const labProjects: LabProject[] = [
     linkKey: "lab.bivi.link",
     linkFallback: "Visit site/app\u00a0→",
     href: "https://web-bivi.netlify.app/",
-    ariaLabel: "Visit Bivi website (opens in new tab)",
+    ariaLabel: "Visit site/app: Bivi (opens in new tab)",
     ariaLabelKey: "lab.bivi.aria",
   },
   {
@@ -46,7 +46,7 @@ export const labProjects: LabProject[] = [
     linkKey: "lab.autismeguiden.link",
     linkFallback: "Visit site (DK)\u00a0→",
     href: "https://autisme-guiden.netlify.app/",
-    ariaLabel: "Visit AutismeGuiden (opens in new tab)",
+    ariaLabel: "Visit site (DK): AutismeGuiden (opens in new tab)",
     ariaLabelKey: "lab.autismeguiden.aria",
   },
 ];
